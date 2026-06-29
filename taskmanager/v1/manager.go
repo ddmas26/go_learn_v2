@@ -1,4 +1,4 @@
-package taskmanager
+package taskmanagerv1
 
 import (
 	"fmt"

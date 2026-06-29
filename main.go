@@ -1,15 +1,10 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"learnv2/taskmanager"
 	"math/rand/v2"
 	"os"
 	"path/filepath"
-	"strings"
-
-	"github.com/google/uuid"
 )
 
 func check(e error) {
@@ -65,53 +60,53 @@ func main() {
 	// 	}
 	// }
 	// fmt.Println("Better luck next time the number is ", randomNumber)
-	fmt.Println("Welcome to task manager")
+	// 	fmt.Println("Welcome to task manager")
 
-	scanner := bufio.NewScanner(os.Stdin)
+	// 	scanner := bufio.NewScanner(os.Stdin)
 
-OuterLoop:
-	for true {
-		fmt.Println("\nEnter number to choose a process:")
-		fmt.Println("0: Get All Tasks\n1: Add Task\n2: Complete Task\n3: Exit")
+	// OuterLoop:
+	// 	for true {
+	// 		fmt.Println("\nEnter number to choose a process:")
+	// 		fmt.Println("0: Get All Tasks\n1: Add Task\n2: Complete Task\n3: Exit")
 
-		// Read the menu choice
-		if !scanner.Scan() {
-			break
-		}
-		inputType := strings.TrimSpace(scanner.Text())
+	// 		// Read the menu choice
+	// 		if !scanner.Scan() {
+	// 			break
+	// 		}
+	// 		inputType := strings.TrimSpace(scanner.Text())
 
-		switch inputType {
-		case "0":
-			taskmanager.GetAllTasks()
+	// 		switch inputType {
+	// 		case "0":
+	// 			taskmanager.GetAllTasks()
 
-		case "1":
-			fmt.Println("Enter task title:")
-			if scanner.Scan() {
-				inputString := scanner.Text() // Grabs the whole line, spaces allowed!
-				taskmanager.AddTask(inputString)
-			}
+	// 		case "1":
+	// 			fmt.Println("Enter task title:")
+	// 			if scanner.Scan() {
+	// 				inputString := scanner.Text() // Grabs the whole line, spaces allowed!
+	// 				taskmanager.AddTask(inputString)
+	// 			}
 
-		case "2":
-			fmt.Println("Enter your id:")
-			if scanner.Scan() {
-				idStr := strings.TrimSpace(scanner.Text())
+	// 		case "2":
+	// 			fmt.Println("Enter your id:")
+	// 			if scanner.Scan() {
+	// 				idStr := strings.TrimSpace(scanner.Text())
 
-				// Safely parse the string into a UUID type
-				taskId, err := uuid.Parse(idStr)
-				if err != nil {
-					fmt.Println("Invalid UUID format. Please try again.")
-					continue
-				}
-				taskmanager.CompleteTask(taskId)
-			}
+	// 				// Safely parse the string into a UUID type
+	// 				taskId, err := uuid.Parse(idStr)
+	// 				if err != nil {
+	// 					fmt.Println("Invalid UUID format. Please try again.")
+	// 					continue
+	// 				}
+	// 				taskmanager.CompleteTask(taskId)
+	// 			}
 
-		case "3":
-			fmt.Println("Good Luck")
-			break OuterLoop
+	// 		case "3":
+	// 			fmt.Println("Good Luck")
+	// 			break OuterLoop
 
-		default:
-			fmt.Println("Invalid option, please try again.")
-		}
-	}
+	// 		default:
+	// 			fmt.Println("Invalid option, please try again.")
+	// 		}
+	// 	}
 
 }
